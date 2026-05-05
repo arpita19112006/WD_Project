@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHunt | Find Your Future</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loginPage" class="full-page-overlay">
+        <div class="login-box">
+            <div class="logo">Job<span>Hunt</span></div>
+            <h2>Login to Access Jobs</h2>
+            <form id="mainLoginForm">
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="auth-btn">Enter Portal</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="appContent" style="display: none;">
+        <nav class="navbar">
+            <div class="logo">Job<span>Hunt</span></div>
+            <ul class="nav-links">
+                <li><a href="#" id="findJobsLink">Find Jobs</a></li>
+                <li><a href="#" id="companiesLink">Companies</a></li>
+                <li><a href="#" id="uploadLink">Upload Resume</a></li>
+                <li><a href="#" class="logout-link" onclick="location.reload()">Logout</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="jobsSection">
+                <header class="hero">
+                    <h1>Find Your <span>Dream Job</span></h1>
+                    <div class="search-container">
+                        <input type="text" id="jobTitleInput" placeholder="Job Title (e.g. Developer)">
+                        <input type="text" id="locationInput" placeholder="Location (e.g. Remote)">
+                        <button class="search-btn" id="searchTrigger">Search Jobs</button>
+                    </div>
+                </header>
+                <div class="job-section">
+                    <h2 id="jobResultTitle">Recent Job Openings</h2>
+                    <div class="job-grid" id="jobGrid"></div>
+                </div>
+            </section>
+
+            <section id="companiesSection" class="page-padding" style="display:none;">
+                <h2>Top Companies & Openings</h2>
+                <div class="company-grid" id="companyGrid"></div>
+            </section>
+
+            <section id="companyDetailSection" class="page-padding" style="display:none;">
+                <button class="back-btn" onclick="showSection('companiesSection')">← Back to Companies</button>
+                <div id="companyDetailHeader"></div>
+                
+                <div class="requirements-box">
+                    <h3>Professional Requirements for this Company</h3>
+                    <ul id="requirementList">
+                        <li>Relevant Bachelor's degree or higher.</li>
+                        <li>3+ years of industry experience.</li>
+                        <li>Strong problem-solving and communication skills.</li>
+                        <li>Proficiency in modern tech stacks.</li>
+                    </ul>
+                </div>
+
+                <h3>Available Positions</h3>
+                <div class="job-grid" id="companySpecificGrid"></div>
+            </section>
+
+            <section id="uploadSection" class="page-padding" style="display:none;">
+                <div class="upload-container">
+                    <h2>Upload Your Resume</h2>
+                    <div class="drop-zone" id="dropZone">
+                        <p id="dropText">Drag & Drop Resume or <span>Browse</span></p>
+                        <input type="file" id="fileInput" hidden>
+                    </div>
+                    <div id="uploadStatus"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="applyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeApply()">&times;</span>
+            <h2>Job Application Form</h2>
+            <p id="targetJob" style="color:#007bff; font-weight:bold;"></p>
+            <form id="finalApplyForm">
+                <div class="input-group">
+                    <label>Confirm Job Profile</label>
+                    <input type="text" id="formProfile" readonly>
+                </div>
+                <div class="input-group">
+                    <label>Preferred Location</label>
+                    <input type="text" id="formLocation" readonly>
+                </div>
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your name" required>
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+                <button type="submit" class="auth-btn">Submit My Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
